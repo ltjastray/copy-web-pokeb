@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    container_name: zizi-copylink
+    ports:
+      - "8082:80"
+    volumes:
+      - ./app:/var/www/html
+    restart: unless-stopped
+
+  github-sync:
+    build:
+      context: .
+      dockerfile: Dockerfile.sync
+    container_name: zizi-github-sync
+    environment:
+      # PERHATIAN: Segera ganti token ini dengan token baru demi keamanan
+      - GITHUB_TOKEN=ISI-TOKEN-CLASSIC-GITHUB
+      - GITHUB_REPO=ltjastray/pokeb
+      - BRANCH=main # Ubah menjadi 'master' jika branch utama Anda bernama master
+    volumes:
+      - ./app:/app_data # Mount folder app agar bisa membaca save.json
+    restart: unless-stopped

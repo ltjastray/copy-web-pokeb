@@ -1,0 +1,14 @@
+FROM alpine:latest
+
+# Install Git dan inotify-tools
+RUN apk update && \
+    apk add --no-cache git inotify-tools bash tzdata
+
+# Set zona waktu (opsional, agar log waktu sesuai)
+ENV TZ=Asia/Jakarta
+
+WORKDIR /sync
+COPY sync.sh .
+RUN chmod +x sync.sh
+
+CMD ["./sync.sh"]

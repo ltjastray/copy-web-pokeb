@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Mengizinkan akses ke /save.txt-raw dengan mengarahkannya ke open.php mode raw
+RewriteRule ^save\.txt-raw$ open.php?mode=raw [L,QSA]
+
+# Memblokir akses LANGSUNG HANYA ke nama file ini (gunakan tanda kurung)
+<FilesMatch "^(\.password|save\.txt|catatan-lama\.txt|index\.html)$">
+    Require all denied
+</FilesMatch>
+
+# Mengarahkan semua permintaan error 404 ke file 404.php (jika ada)
+ErrorDocument 404 /404.php

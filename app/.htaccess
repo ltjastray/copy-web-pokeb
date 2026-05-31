@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Mengizinkan akses publik ke /save.json-raw
+RewriteRule ^save\.json-raw$ open.php?mode=raw [L,QSA]
+
+# Memblokir akses LANGSUNG HANYA ke file-file JSON, sandi, dan index
+<FilesMatch "^(\.password|save\.json|catatan-lama\.json|index\.html)$">
+    Require all denied
+</FilesMatch>
+
+# Mengarahkan semua permintaan error 404 ke file 404.php (jika ada)
+ErrorDocument 404 /404.php

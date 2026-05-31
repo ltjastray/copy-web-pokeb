@@ -1,0 +1,22 @@
+<?php 
+if(file_exists("save.txt")){
+    
+    // Cek apakah URL diakses via /save.txt-raw (berdasarkan rule .htaccess)
+    if (isset($_GET['mode']) && $_GET['mode'] === 'raw') {
+        header('Content-Type: text/plain; charset=utf-8');
+        readfile("save.txt"); // Langsung baca dan cetak file asli
+        exit; // Hentikan eksekusi agar tidak mencetak HTML di bawahnya
+    }
+
+    // Tampilan standar jika diakses normal via browser
+    $content = file_get_contents("save.txt");
+    echo "<!DOCTYPE html><html><head><title>Notebook</title></head><body>";
+    echo "<h2>My Notebook</h2>";
+    echo "<hr>";
+    echo "<pre style='white-space: pre-wrap; word-wrap: break-word;'>" . htmlspecialchars($content) . "</pre>";
+    echo "</body></html>";
+    
+} else {
+    echo "<script>alert('Error empty notebook, write now!!!');document.location='pokeb.php'</script>";
+}
+?>
